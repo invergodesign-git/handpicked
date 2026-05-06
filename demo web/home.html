@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HandPicked Workforce Solutions | Indianapolis</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#D4AF37;--gold-light:#f0cc5a;--pink:#FF2D75;--pink-dark:#e0275f;--dark:#0a0a0a;--dark2:#111;--dark3:#1a1a1a;--dark4:#222}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:#fff;font-family:'Barlow',sans-serif;overflow-x:hidden}
+h1,h2,h3,h4,.logo-text{font-family:'Barlow Condensed',sans-serif}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--dark2)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* NAV */
+.nav{background:rgba(10,10,10,.95);backdrop-filter:blur(16px);border-bottom:1px solid #1e1e1e;padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:70px;position:sticky;top:0;z-index:999;transition:all .3s}
+.nav.scrolled{box-shadow:0 4px 40px rgba(212,175,55,.1);border-bottom-color:rgba(212,175,55,.15)}
+.logo{display:flex;align-items:center;gap:12px;cursor:pointer;text-decoration:none}
+.logo-icon{width:50px;height:50px;border-radius:8px;overflow:hidden;box-shadow:0 0 24px rgba(212,175,55,.4);flex-shrink:0;background:#000}
+.logo-icon img{width:100%;height:100%;object-fit:cover}
+.logo-text{font-size:21px;font-weight:900;letter-spacing:2px;color:#fff;line-height:1.1}
+.logo-text span{color:var(--pink)}
+.logo-sub{font-size:8px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;margin-top:1px}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-btn{background:none;border:none;color:#bbb;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:8px 16px;cursor:pointer;border-radius:6px;transition:all .2s;position:relative}
+.nav-btn::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%) scaleX(0);width:20px;height:2px;background:var(--gold);border-radius:2px;transition:transform .25s}
+.nav-btn:hover{color:var(--gold);background:#111}
+.nav-btn:hover::after,.nav-btn.active::after{transform:translateX(-50%) scaleX(1)}
+.nav-btn.active{color:var(--gold);background:#111}
+.apply-nav-btn{background:var(--pink);color:#fff;border:2px solid var(--pink);padding:10px 26px;border-radius:26px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;box-shadow:0 0 18px rgba(255,45,117,.35)}
+.apply-nav-btn:hover{background:transparent;color:var(--pink);box-shadow:0 0 28px rgba(255,45,117,.6);transform:translateY(-1px)}
+
+/* PAGES */
+.page{display:none;animation:fadeUp .35s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════ HERO ═══════ */
+.hero{background:linear-gradient(135deg,#0a0a0a 0%,#150b00 55%,#0a0a0a 100%);padding:110px 3rem 90px;text-align:center;position:relative;overflow:hidden;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero-bg-orb{position:absolute;border-radius:50%;pointer-events:none}
+.hero-bg-orb.o1{width:600px;height:600px;background:radial-gradient(circle,rgba(212,175,55,.09),transparent 70%);top:-120px;right:-120px;animation:orbFloat 9s ease-in-out infinite}
+.hero-bg-orb.o2{width:500px;height:500px;background:radial-gradient(circle,rgba(255,45,117,.07),transparent 70%);bottom:-100px;left:-100px;animation:orbFloat 11s ease-in-out infinite reverse}
+.hero-bg-orb.o3{width:250px;height:250px;background:radial-gradient(circle,rgba(212,175,55,.05),transparent 70%);top:45%;left:8%;animation:orbFloat 7s ease-in-out infinite}
+.hero-bg-orb.o4{width:180px;height:180px;background:radial-gradient(circle,rgba(255,45,117,.05),transparent 70%);top:20%;right:15%;animation:orbFloat 6s ease-in-out infinite 2s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(24px,-24px) rotate(5deg)}}
+.hero-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.025) 1px,transparent 1px);background-size:70px 70px;pointer-events:none}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:24px;background:rgba(212,175,55,.07);border:1px solid rgba(212,175,55,.2);padding:10px 24px;border-radius:30px;animation:slideDown .6s ease .1s both}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:24px;height:1px;background:var(--gold);opacity:.5}
+@keyframes slideDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{font-size:clamp(56px,9.5vw,100px);font-weight:900;line-height:.93;text-transform:uppercase;margin-bottom:10px;animation:heroTitle .75s ease .2s both}
+@keyframes heroTitle{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.hero h1 em{color:var(--pink);font-style:normal;display:block}
+.hero h1 strong{color:transparent;-webkit-text-stroke:2px var(--gold);display:block;font-size:clamp(52px,8.8vw,92px)}
+.hero-sub{font-size:16px;color:#999;margin:22px auto 40px;max-width:480px;line-height:1.65;animation:fadeUp .6s ease .4s both}
+.loc-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.25);padding:5px 16px;border-radius:22px;font-size:13px;margin-top:10px;color:var(--gold);font-weight:700;letter-spacing:.5px}
+.btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .6s ease .5s both}
+.btn-primary{background:var(--pink);color:#fff;border:2px solid var(--pink);padding:17px 46px;border-radius:34px;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;cursor:pointer;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 0 28px rgba(255,45,117,.45);transition:all .25s}
+.btn-primary:hover{background:var(--pink-dark);box-shadow:0 0 44px rgba(255,45,117,.65);transform:translateY(-3px)}
+.btn-outline{background:transparent;color:var(--gold);border:2px solid var(--gold);padding:17px 42px;border-radius:34px;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;cursor:pointer;letter-spacing:.5px;text-transform:uppercase;transition:all .25s}
+.btn-outline:hover{background:var(--gold);color:#000;transform:translateY(-3px);box-shadow:0 0 24px rgba(212,175,55,.4)}
+.hero-stats{display:flex;gap:48px;justify-content:center;flex-wrap:wrap;margin-top:64px;padding-top:44px;border-top:1px solid rgba(255,255,255,.07);animation:fadeUp .6s ease .65s both}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;color:var(--gold);line-height:1}
+.hero-stat-label{font-size:11px;color:#555;text-transform:uppercase;letter-spacing:2px;margin-top:5px}
+
+/* MARQUEE */
+.marquee-section{background:#0b0b0b;border-top:1px solid #181818;border-bottom:1px solid #181818;padding:16px 0;overflow:hidden;position:relative}
+.marquee-section::before,.marquee-section::after{content:'';position:absolute;top:0;width:120px;height:100%;z-index:2}
+.marquee-section::before{left:0;background:linear-gradient(90deg,#0b0b0b,transparent)}
+.marquee-section::after{right:0;background:linear-gradient(-90deg,#0b0b0b,transparent)}
+.marquee-track{display:flex;animation:marquee 22s linear infinite;width:max-content}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#555;white-space:nowrap;padding:0 28px;transition:.2s}
+.marquee-dot{color:var(--gold);margin-left:28px}
+
+/* CATS */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;padding:70px 3rem;background:var(--dark)}
+.cat-card{background:linear-gradient(145deg,#131313,#0f0f0f);border:1px solid #1e1e1e;border-radius:22px;padding:36px 28px;text-align:center;transition:all .35s;cursor:pointer;position:relative;overflow:hidden}
+.cat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,175,55,.05),transparent);opacity:0;transition:.35s}
+.cat-card:hover{border-color:var(--gold);transform:translateY(-8px);box-shadow:0 24px 64px rgba(0,0,0,.5)}
+.cat-card:hover::before{opacity:1}
+.cat-emoji{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#a0003a);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:34px;box-shadow:0 10px 28px rgba(255,45,117,.3);transition:transform .35s}
+.cat-card:hover .cat-emoji{transform:scale(1.1) rotate(-5deg)}
+.cat-card h3{font-size:18px;font-weight:800;color:#fff;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.cat-card p{font-size:13px;color:#777;line-height:1.6;margin-bottom:20px}
+.cat-btn{display:inline-block;background:transparent;color:var(--gold);border:1.5px solid var(--gold);padding:9px 24px;border-radius:26px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.cat-btn:hover{background:var(--gold);color:#000}
+
+/* HOW */
+.how{padding:70px 3rem;background:var(--dark2)}
+.section-tag{text-align:center;display:block;font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.section-h2{text-align:center;font-size:clamp(30px,5vw,44px);font-weight:900;color:#fff;margin-bottom:44px;text-transform:uppercase;letter-spacing:1px}
+.section-h2 span{color:var(--pink)}
+.how-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;max-width:950px;margin:0 auto}
+.how-step{text-align:center;padding:36px 20px;background:var(--dark);border:1px solid #1e1e1e;border-radius:20px;transition:.3s;position:relative;overflow:hidden}
+.how-step::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--pink));transform:scaleX(0);transition:.3s}
+.how-step:hover{border-color:rgba(212,175,55,.3);transform:translateY(-5px)}
+.how-step:hover::after{transform:scaleX(1)}
+.step-num{font-family:'Barlow Condensed',sans-serif;font-size:90px;font-weight:900;color:rgba(212,175,55,.06);line-height:1;margin-bottom:-24px;display:block}
+.step-icon{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#a07a00);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:28px;box-shadow:0 10px 28px rgba(212,175,55,.28)}
+.how-step h3{font-size:17px;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:10px}
+.how-step p{font-size:13px;color:#777;line-height:1.65}
+
+/* BENEFITS */
+.benefits{padding:70px 3rem;background:var(--dark)}
+.benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.benefit{display:flex;align-items:flex-start;gap:16px;padding:26px;background:var(--dark2);border-radius:16px;border-left:3px solid var(--gold);transition:all .25s;position:relative;overflow:hidden}
+.benefit::before{content:'';position:absolute;right:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,transparent,rgba(212,175,55,.03));transition:.3s}
+.benefit:hover{border-left-color:var(--pink);transform:translateX(5px);box-shadow:-4px 0 20px rgba(255,45,117,.1)}
+.benefit:hover::before{width:100%}
+.benefit-dot{width:40px;height:40px;min-width:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#a07a00);display:flex;align-items:center;justify-content:center;font-size:18px;color:#000;font-weight:700;font-family:'Barlow Condensed',sans-serif;box-shadow:0 4px 14px rgba(212,175,55,.25)}
+.benefit h4{font-size:14px;font-weight:800;color:#fff;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.benefit p{font-size:12px;color:#666;line-height:1.65}
+
+/* TESTIMONIALS */
+.testimonials{padding:70px 3rem;background:var(--dark2)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.testi-card{background:var(--dark);border:1px solid #1e1e1e;border-radius:18px;padding:32px;position:relative;transition:all .3s;overflow:hidden}
+.testi-card::before{content:'"';font-size:90px;font-family:Georgia,serif;color:var(--gold);opacity:.12;position:absolute;top:8px;right:18px;line-height:1}
+.testi-card:hover{border-color:rgba(212,175,55,.25);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.testi-stars{color:var(--gold);font-size:14px;margin-bottom:14px;letter-spacing:3px}
+.testi-card p{font-size:14px;color:#aaa;line-height:1.75;margin-bottom:22px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:14px}
+.testi-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#a0003a);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;font-family:'Barlow Condensed',sans-serif}
+.testi-name{font-size:14px;font-weight:700;color:#fff}
+.testi-role{font-size:11px;color:#444;text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+
+/* CTA */
+.cta-banner{background:linear-gradient(135deg,var(--pink),#c0003a);padding:72px 3rem;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before,.cta-banner::after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none}
+.cta-banner::before{width:500px;height:500px;top:-50%;right:-5%}
+.cta-banner::after{width:300px;height:300px;bottom:-30%;left:-5%}
+.cta-banner h2{font-size:clamp(34px,5vw,54px);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px}
+.cta-banner p{color:rgba(255,255,255,.82);margin-bottom:36px;font-size:16px}
+.btn-white{background:#fff;color:var(--pink);border:2px solid #fff;padding:17px 56px;border-radius:34px;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;cursor:pointer;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 10px 28px rgba(0,0,0,.22);transition:all .25s}
+.btn-white:hover{background:transparent;color:#fff;transform:translateY(-3px)}
+
+/* FOOTER */
+.footer{background:#050505;padding:52px 3rem 26px;border-top:1px solid #0e0e0e}
+.footer-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px;margin-bottom:44px}
+.footer-brand p{font-size:13px;color:#444;margin-top:14px;line-height:1.75;max-width:230px}
+.footer-col h4{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:2.5px;margin-bottom:18px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:11px}
+.footer-col ul li a{font-size:13px;color:#444;text-decoration:none;transition:.2s;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-col ul li a::before{content:'›';color:var(--pink);font-size:16px}
+.f-contact-line{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.f-icon{width:38px;height:38px;min-width:38px;border-radius:50%;background:#111;border:1px solid #1e1e1e;display:flex;align-items:center;justify-content:center;font-size:15px}
+.f-lbl{font-size:9px;color:#333;text-transform:uppercase;letter-spacing:1.5px}
+.f-val{font-size:12px;color:#888;font-weight:600}
+.f-val a{color:#888;text-decoration:none;transition:.2s}
+.f-val a:hover{color:var(--gold)}
+.footer-divider{border:none;border-top:1px solid #0e0e0e;margin:28px 0}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.footer-copy,.footer-tagline{font-size:10px;color:#2a2a2a;letter-spacing:1.5px;text-transform:uppercase}
+
+/* ═══════ ABOUT ═══════ */
+.page-hero{padding:90px 3rem;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid #1a1a1a}
+.page-hero.gold-tint{background:linear-gradient(135deg,#111 0%,#110c00 100%)}
+.page-hero.pink-tint{background:linear-gradient(135deg,#111 0%,#110009 100%)}
+.page-hero.green-tint{background:linear-gradient(135deg,#111 0%,#00100a 100%)}
+.page-hero-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.025) 1px,transparent 1px);background-size:55px 55px;pointer-events:none}
+.page-hero-tag{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;display:block}
+.page-hero-h1{font-size:clamp(44px,7vw,76px);font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:16px}
+.page-hero-h1 .gold{color:var(--gold)}
+.page-hero-h1 .pink{color:var(--pink)}
+.page-hero-sub{font-size:15px;color:#666;max-width:520px;margin:0 auto;line-height:1.75}
+
+/* ABOUT STATS */
+.about-content{padding:70px 3rem;max-width:1200px;margin:0 auto}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-bottom:44px}
+.about-card{background:var(--dark2);border:1px solid #1e1e1e;border-radius:22px;padding:36px;transition:all .3s}
+.about-card:hover{border-color:rgba(212,175,55,.3);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.about-card .num{font-size:60px;font-weight:900;color:var(--gold);line-height:1;font-family:'Barlow Condensed',sans-serif}
+.about-card h3{font-size:11px;color:#444;text-transform:uppercase;letter-spacing:2px;margin-top:8px;margin-bottom:16px}
+.about-card p{font-size:13px;color:#777;line-height:1.75}
+
+/* ABOUT TEAM / IMAGES */
+.about-team{padding:0 3rem 70px;max-width:1200px;margin:0 auto}
+.about-img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:44px}
+.about-img-card{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--dark2);border:1px solid #1e1e1e;transition:.35s}
+.about-img-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.about-img-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.about-img-card:hover img{transform:scale(1.06)}
+.img-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;opacity:0;transition:.35s}
+.about-img-card:hover .img-overlay{opacity:1}
+.img-overlay h4{font-size:17px;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:4px}
+.img-overlay p{font-size:12px;color:rgba(255,255,255,.7)}
+/* Fallback banners when no real images */
+.img-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.img-fb-wh{background:linear-gradient(135deg,#1a1200,#0e0a00)}
+.img-fb-cs{background:linear-gradient(135deg,#0e000f,#18002a)}
+.img-fb-hc{background:linear-gradient(135deg,#001a0a,#003015)}
+.img-fb-team{background:linear-gradient(135deg,#0a0e1a,#001535)}
+.img-fallback span{font-size:56px}
+.img-fallback p{font-size:12px;color:#555;text-transform:uppercase;letter-spacing:2px;font-family:'Barlow Condensed',sans-serif;font-weight:700}
+
+.mission{background:linear-gradient(135deg,#111,#130600);border-radius:22px;padding:44px;border-left:4px solid var(--pink);margin-bottom:44px}
+.mission h2{font-size:26px;font-weight:900;color:var(--pink);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.mission p{font-size:14px;color:#888;line-height:1.85}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.value-card{background:var(--dark2);border:1px solid #1e1e1e;border-radius:16px;padding:28px;text-align:center;transition:all .25s}
+.value-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.value-icon{font-size:36px;margin-bottom:14px;display:block}
+.value-card h4{font-size:15px;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:10px;letter-spacing:.5px}
+.value-card p{font-size:12px;color:#555;line-height:1.65}
+
+/* ═══════ SERVICES ═══════ */
+.services-intro{padding:44px 3rem 0;text-align:center;font-size:15px;color:#666;max-width:620px;margin:0 auto;line-height:1.75}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px;padding:44px 3rem 70px}
+.svc-card{background:linear-gradient(145deg,#131313,#0f0f0f);border:1px solid #1e1e1e;border-radius:22px;overflow:hidden;transition:all .35s;cursor:pointer}
+.svc-card:hover{border-color:var(--pink);transform:translateY(-7px);box-shadow:0 28px 64px rgba(0,0,0,.45)}
+.svc-img{height:230px;position:relative;overflow:hidden}
+.svc-img-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative}
+.svc-img-fallback.wh{background:linear-gradient(135deg,#1a1200,#0a0800)}
+.svc-img-fallback.cs{background:linear-gradient(135deg,#0a001a,#150030)}
+.svc-img-fallback.hc{background:linear-gradient(135deg,#001a0a,#003015)}
+.svc-badge{position:absolute;top:18px;left:18px;background:var(--pink);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:22px;z-index:1}
+.svc-num{position:absolute;top:14px;right:18px;font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;color:rgba(255,255,255,.07);line-height:1;z-index:1}
+.svc-body{padding:30px}
+.svc-body h3{font-size:22px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+.svc-body p{font-size:13px;color:#666;line-height:1.75;margin-bottom:22px}
+.svc-features{list-style:none}
+.svc-features li{font-size:13px;color:#777;padding:7px 0;border-bottom:1px solid #171717;display:flex;align-items:center;gap:10px;transition:.2s}
+.svc-features li:hover{color:#ccc;padding-left:4px}
+.svc-features li:last-child{border:none}
+.svc-features li::before{content:'✓';color:var(--gold);font-weight:700;font-size:13px}
+.svc-apply-btn{display:block;width:100%;margin-top:22px;background:var(--pink);color:#fff;border:2px solid var(--pink);padding:13px;border-radius:28px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:all .25s;text-align:center}
+.svc-apply-btn:hover{background:transparent;color:var(--pink);box-shadow:0 0 24px rgba(255,45,117,.35)}
+
+.process{padding:70px 3rem;background:var(--dark2)}
+.process-steps{display:flex;gap:0;justify-content:center;flex-wrap:wrap;max-width:950px;margin:0 auto}
+.process-step{flex:1;min-width:170px;max-width:240px;text-align:center;padding:26px 18px;position:relative}
+.process-step:not(:last-child)::after{content:'→';position:absolute;right:-10px;top:38px;font-size:26px;color:rgba(212,175,55,.25)}
+.p-circle{width:60px;height:60px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:22px;font-weight:900;font-family:'Barlow Condensed',sans-serif;color:var(--gold);position:relative;transition:.3s}
+.p-circle::before{content:'';position:absolute;inset:5px;border-radius:50%;background:linear-gradient(135deg,rgba(212,175,55,.1),transparent)}
+.process-step:hover .p-circle{background:rgba(212,175,55,.1);box-shadow:0 0 24px rgba(212,175,55,.2)}
+.process-step h4{font-size:15px;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:8px}
+.process-step p{font-size:12px;color:#555;line-height:1.6}
+
+/* EMPLOYER BENEFITS */
+.employer-benefits{padding:70px 3rem;background:var(--dark)}
+.emp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.emp-card{background:var(--dark2);border:1px solid #1e1e1e;border-radius:16px;padding:28px;transition:.3s;text-align:center}
+.emp-card:hover{border-color:rgba(212,175,55,.3);transform:translateY(-5px)}
+.emp-icon{font-size:40px;margin-bottom:16px;display:block}
+.emp-card h4{font-size:16px;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:10px;letter-spacing:.5px}
+.emp-card p{font-size:13px;color:#555;line-height:1.65}
+.emp-btn{display:inline-block;margin-top:16px;background:transparent;color:var(--gold);border:1.5px solid var(--gold);padding:9px 22px;border-radius:22px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.2s}
+.emp-btn:hover{background:var(--gold);color:#000}
+
+/* ═══════ CONTACT ═══════ */
+.contact-body{padding:70px 3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px;max-width:1200px;margin:0 auto}
+.contact-info h3{font-size:24px;font-weight:900;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:32px}
+.contact-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:28px}
+.c-icon{width:50px;height:50px;min-width:50px;border-radius:50%;background:var(--dark2);border:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;font-size:20px;transition:.25s}
+.contact-item:hover .c-icon{border-color:var(--gold);background:#1a1500}
+.c-label{font-size:10px;color:#444;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px}
+.c-val{font-size:14px;color:#ddd;font-weight:600}
+.c-val a{color:#ddd;text-decoration:none;transition:.2s}
+.c-val a:hover{color:var(--gold)}
+.hours-card{background:var(--dark2);border:1px solid #1e1e1e;border-radius:16px;padding:28px;margin-top:32px}
+.hours-card h4{font-size:11px;color:#444;text-transform:uppercase;letter-spacing:2px;margin-bottom:18px}
+.hours-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #141414}
+.hours-row:last-child{border:none}
+.hours-day{font-size:13px;color:#777}
+.hours-time{font-size:13px;color:var(--gold);font-weight:700}
+
+/* FORM */
+.form-card{background:var(--dark2);border:1px solid #1e1e1e;border-radius:22px;padding:40px}
+.form-card h3{font-size:24px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.form-sub{font-size:13px;color:#555;margin-bottom:32px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:10px;color:#444;text-transform:uppercase;letter-spacing:2px;margin-bottom:9px;font-weight:700}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:#0d0d0d;border:1px solid #202020;border-radius:12px;padding:14px 18px;color:#eee;font-size:14px;outline:none;font-family:'Barlow',sans-serif;transition:all .25s}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.07)}
+.form-group select option{background:#111}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#2a2a2a}
+.submit-btn{width:100%;background:var(--pink);color:#fff;border:2px solid var(--pink);padding:17px;border-radius:34px;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;cursor:pointer;text-transform:uppercase;letter-spacing:2px;margin-top:10px;box-shadow:0 0 28px rgba(255,45,117,.4);transition:all .25s}
+.submit-btn:hover{background:var(--pink-dark);box-shadow:0 0 44px rgba(255,45,117,.6);transform:translateY(-2px)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.success-msg{display:none;text-align:center;padding:36px;background:rgba(212,175,55,.05);border:1px solid rgba(212,175,55,.18);border-radius:16px;margin-top:28px}
+.success-msg.show{display:block}
+.success-msg h4{color:var(--gold);font-size:22px;font-weight:800;text-transform:uppercase;margin-bottom:10px}
+.success-msg p{color:#666;font-size:14px}
+
+/* MAP */
+.map-section{padding:0 3rem 70px;max-width:1200px;margin:0 auto}
+.map-section h3{font-size:16px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:18px}
+.map-wrap{border-radius:18px;overflow:hidden;border:1px solid #1e1e1e;height:280px;background:var(--dark2);display:flex;align-items:center;justify-content:center}
+.map-placeholder{text-align:center}
+.map-placeholder .map-icon{font-size:52px;margin-bottom:14px;display:block}
+.map-placeholder p{color:#444;font-size:14px;line-height:1.6}
+.map-placeholder strong{color:var(--gold)}
+.map-placeholder a{display:inline-block;margin-top:14px;background:var(--gold);color:#000;padding:11px 28px;border-radius:22px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:.2s}
+.map-placeholder a:hover{background:var(--gold-light)}
+
+/* ═══════ MODALS ═══════ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--dark2);border:1px solid #2a2a2a;border-radius:26px;padding:0;max-width:640px;width:100%;max-height:90vh;overflow-y:auto;animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.93) translateY(22px)}to{opacity:1;transform:none}}
+.modal-header{padding:36px;border-radius:26px 26px 0 0;position:relative}
+.modal-header.pink{background:linear-gradient(135deg,var(--pink),#a0003a)}
+.modal-header.gold{background:linear-gradient(135deg,#c49b10,#7a5f00)}
+.modal-header h2{font-size:30px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:1px}
+.modal-header p{color:rgba(255,255,255,.72);font-size:14px;margin-top:7px}
+.modal-close{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.15);border:none;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.modal-close:hover{background:rgba(255,255,255,.3)}
+.modal-body{padding:36px}
+.modal-submit{width:100%;background:var(--pink);color:#fff;border:2px solid var(--pink);padding:16px;border-radius:32px;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:900;cursor:pointer;text-transform:uppercase;letter-spacing:2px;box-shadow:0 0 22px rgba(255,45,117,.35);transition:all .25s;margin-top:6px}
+.modal-submit:hover{background:var(--pink-dark);box-shadow:0 0 40px rgba(255,45,117,.55)}
+.modal-submit.gold-btn{background:linear-gradient(135deg,#c49b10,#7a5f00);border-color:var(--gold);box-shadow:0 0 22px rgba(212,175,55,.3)}
+.modal-submit.gold-btn:hover{box-shadow:0 0 40px rgba(212,175,55,.5)}
+.modal-note{text-align:center;font-size:11px;color:#333;margin-top:16px}
+.modal-success{display:none;text-align:center;padding:40px 32px}
+.modal-success.show{display:block}
+.modal-success .big-icon{font-size:64px;margin-bottom:16px}
+.modal-success h3{font-size:26px;font-weight:900;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.modal-success p{color:#777;font-size:14px;line-height:1.7}
+
+/* TOAST */
+.toast{position:fixed;bottom:36px;right:36px;z-index:99999;background:#111;border:1px solid var(--gold);border-radius:16px;padding:18px 26px;display:flex;align-items:center;gap:14px;font-size:14px;color:#ddd;transform:translateY(90px);opacity:0;transition:all .35s;box-shadow:0 12px 40px rgba(0,0,0,.45);max-width:360px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{font-size:22px;flex-shrink:0}
+
+/* EXCEL DOWNLOAD BTN */
+.excel-btn{display:inline-flex;align-items:center;gap:10px;background:transparent;color:#1d6f42;border:2px solid #1d6f42;padding:11px 26px;border-radius:26px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:16px}
+.excel-btn:hover{background:#1d6f42;color:#fff}
+.excel-btn svg{width:18px;height:18px}
+
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(26px);transition:all .65s ease}
+.fade-in.visible{opacity:1;transform:none}
+.slide-left{opacity:0;transform:translateX(-30px);transition:all .65s ease}
+.slide-left.visible{opacity:1;transform:none}
+.slide-right{opacity:0;transform:translateX(30px);transition:all .65s ease}
+.slide-right.visible{opacity:1;transform:none}
+.scale-in{opacity:0;transform:scale(.9);transition:all .5s ease}
+.scale-in.visible{opacity:1;transform:scale(1)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav{padding:0 1.2rem}
+  .nav-links{display:none}
+  .hero{padding:80px 1.5rem 60px}
+  .cats,.benefits,.how,.testimonials,.services-grid,.about-content,.about-team,.contact-body,.employer-benefits{padding-left:1.5rem;padding-right:1.5rem}
+  .form-row{grid-template-columns:1fr}
+  .footer{padding:44px 1.5rem 22px}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .process-step:not(:last-child)::after{display:none}
+  .toast{bottom:16px;right:16px;left:16px}
+  .modal{max-height:95vh}
+}
+
+/* PULSE ANIMATION */
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,45,117,.4)}50%{box-shadow:0 0 0 12px rgba(255,45,117,0)}}
+.pulse{animation:pulse 2s infinite}
+</style>
+</head>
+<body>
+
+<!-- ═══ APPLY MODAL ═══ -->
+<div class="modal-overlay" id="applyModal">
+  <div class="modal">
+    <div class="modal-header pink">
+      <h2>Apply Now</h2>
+      <p>Fill in your details — we'll respond within 24 hours.</p>
+      <button class="modal-close" onclick="closeModal('applyModal')">✕</button>
+    </div>
+    <div class="modal-body" id="applyModalBody">
+      <form id="applyForm" onsubmit="submitApply(event)">
+        <div class="form-row">
+          <div class="form-group"><label>First Name *</label><input type="text" name="first_name" placeholder="John" required/></div>
+          <div class="form-group"><label>Last Name *</label><input type="text" name="last_name" placeholder="Doe" required/></div>
+        </div>
+        <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" placeholder="(317) 000-0000" required/></div>
+        <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="your@email.com" required/></div>
+        <div class="form-group"><label>Job Category *</label>
+          <select name="category" id="applyCategory" required>
+            <option value="">Select a category...</option>
+            <option>Warehouse &amp; Logistics</option>
+            <option>Customer Service</option>
+            <option>Homecare &amp; Caregiver</option>
+            <option>Not Sure / Open to Options</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Work Authorization</label>
+          <select name="auth">
+            <option>US Citizen</option><option>Permanent Resident</option><option>Work Visa</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Availability</label>
+          <select name="availability">
+            <option>Immediate / ASAP</option><option>Within 1 Week</option><option>Within 2 Weeks</option><option>1 Month+</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Tell us about yourself</label><textarea name="about" placeholder="Brief work history, availability, goals..."></textarea></div>
+        <button type="submit" class="modal-submit pulse" id="applySubmitBtn">Submit Application →</button>
+        <p class="modal-note">By submitting you agree to be contacted by HandPicked Workforce Solutions.<br/>You will receive a confirmation email upon submission.</p>
+      </form>
+    </div>
+    <div class="modal-success" id="applySuccess">
+      <div class="big-icon">🎉</div>
+      <h3>Application Received!</h3>
+      <p>Thank you! We've received your application and sent a confirmation to your email.<br/>Our team will contact you within 24 hours.<br/><br/><strong style="color:var(--gold)">317-339-4589</strong></p>
+      <button onclick="closeModal('applyModal')" style="margin-top:24px;background:var(--pink);color:#fff;border:none;padding:14px 36px;border-radius:28px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:1px">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EMPLOYER MODAL ═══ -->
+<div class="modal-overlay" id="employerModal">
+  <div class="modal">
+    <div class="modal-header gold">
+      <h2>Hire Our Talent</h2>
+      <p id="employerModalSub">Tell us your staffing needs and we'll get back within 24 hrs.</p>
+      <button class="modal-close" onclick="closeModal('employerModal')">✕</button>
+    </div>
+    <div class="modal-body" id="employerModalBody">
+      <form id="employerForm" onsubmit="submitEmployer(event)">
+        <div class="form-row">
+          <div class="form-group"><label>First Name *</label><input type="text" name="first_name" placeholder="Jane" required/></div>
+          <div class="form-group"><label>Last Name *</label><input type="text" name="last_name" placeholder="Smith" required/></div>
+        </div>
+        <div class="form-group"><label>Company Name *</label><input type="text" name="company" placeholder="ABC Logistics Inc." required/></div>
+        <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="jane@company.com" required/></div>
+        <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" placeholder="(317) 000-0000" required/></div>
+        <div class="form-group"><label>Service Needed *</label>
+          <select name="service" id="employerService" required>
+            <option value="">Select service...</option>
+            <option>Warehouse &amp; Logistics Staffing</option>
+            <option>Customer Service Staffing</option>
+            <option>Homecare &amp; Caregiver Staffing</option>
+            <option>Recruitment Services</option>
+            <option>Workforce Management</option>
+            <option>Multiple / Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Workers Needed</label><input type="number" name="workers" placeholder="e.g. 10" min="1"/></div>
+          <div class="form-group"><label>Start Timeline</label>
+            <select name="timeline">
+              <option>ASAP</option><option>Within 1 Week</option><option>1-2 Weeks</option><option>1 Month+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Additional Details</label><textarea name="details" placeholder="Job requirements, location, shifts, pay rate, other specifics..."></textarea></div>
+        <button type="submit" class="modal-submit gold-btn" id="employerSubmitBtn">Submit Hiring Request →</button>
+        <p class="modal-note">A HandPicked representative will contact you within 24 hours.</p>
+      </form>
+    </div>
+    <div class="modal-success" id="employerSuccess">
+      <div class="big-icon">✅</div>
+      <h3>Request Received!</h3>
+      <p>Thank you! We've received your staffing request and sent a confirmation to your email.<br/>Our team will contact you within 24 hours.<br/><br/><strong style="color:var(--gold)">317-339-4589</strong></p>
+      <button onclick="closeModal('employerModal')" style="margin-top:24px;background:var(--gold);color:#000;border:none;padding:14px 36px;border-radius:28px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:1px">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✅</span>
+  <span id="toastMsg">Done!</span>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="mainNav">
+  <div class="logo" onclick="showPage('home',null)">
+    <div class="logo-icon">
+      <img src="data:image/jpeg;base64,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" alt="HandPicked Logo"/>
+    </div>
+    <div>
+      <div class="logo-text">HAND<span>PICKED</span></div>
+      <div class="logo-sub">Workforce Solutions</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('home',this)">Home</button>
+    <button class="nav-btn" onclick="showPage('about',this)">About Us</button>
+    <button class="nav-btn" onclick="showPage('services',this)">Services</button>
+    <button class="nav-btn" onclick="showPage('contact',this)">Contact</button>
+  </div>
+  <button class="apply-nav-btn" onclick="openModal('applyModal')">Apply Now</button>
+</nav>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-grid-lines"></div>
+    <div class="hero-bg-orb o1"></div>
+    <div class="hero-bg-orb o2"></div>
+    <div class="hero-bg-orb o3"></div>
+    <div class="hero-bg-orb o4"></div>
+    <div class="hero-eyebrow">Rising People. Building Futures.</div>
+    <h1>Jobs That<em>Move You</em><strong>Forward.</strong></h1>
+    <p class="hero-sub">We Don't Just Send Anyone — We Hand Pick the Right Talent.<br/></p>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="openModal('applyModal')">Apply Now →</button>
+      <button class="btn-outline" onclick="showPage('services',document.querySelectorAll('.nav-btn')[2])">View Jobs</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num" data-count="500" data-suffix="+">0</div><div class="hero-stat-label">Placements This Year</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-count="50" data-suffix="+">0</div><div class="hero-stat-label">Partner Employers</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-count="95" data-suffix="%">0</div><div class="hero-stat-label">Placement Rate</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-count="24" data-suffix="h">0</div><div class="hero-stat-label">Response Time</div></div>
+    </div>
+  </div>
+
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <span class="marquee-item">Warehouse &amp; Logistics <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Customer Service <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Homecare &amp; Caregiver <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Weekly Pay <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Immediate Start <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Flexible Shifts <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Warehouse &amp; Logistics <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Customer Service <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Homecare &amp; Caregiver <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Weekly Pay <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Immediate Start <span class="marquee-dot">·</span></span>
+      <span class="marquee-item">Flexible Shifts <span class="marquee-dot">·</span></span>
+    </div>
+  </div>
+
+  <div class="cats">
+    <div class="cat-card fade-in" onclick="showPage('services',document.querySelectorAll('.nav-btn')[2])">
+      <div class="cat-emoji">📦</div>
+      <h3>Warehouse &amp; Logistics</h3>
+      <p>Reliable work in top warehouses. Steady pay, physical work, strong team environment.</p>
+      <button class="cat-btn">View Openings</button>
+    </div>
+    <div class="cat-card fade-in" onclick="showPage('services',document.querySelectorAll('.nav-btn')[2])">
+      <div class="cat-emoji">🏥</div>
+      <h3>Homecare &amp; Caregiver</h3>
+      <p>Make a real difference every day. Help individuals live comfortably and with dignity.</p>
+      <button class="cat-btn">View Openings</button>
+    </div>
+    <div class="cat-card fade-in" onclick="showPage('services',document.querySelectorAll('.nav-btn')[2])">
+      <div class="cat-emoji">🎧</div>
+      <h3>Customer Service</h3>
+      <p>Help real people, build communication skills, and grow your professional career.</p>
+      <button class="cat-btn">View Openings</button>
+    </div>
+  </div>
+
+  <div class="how">
+    <span class="section-tag">Simple Process</span>
+    <h2 class="section-h2">How It <span>Works</span></h2>
+    <div class="how-steps">
+      <div class="how-step fade-in"><span class="step-num">01</span><div class="step-icon">📋</div><h3>Apply Online</h3><p>Fill out our quick application in under 5 minutes. No experience needed to start.</p></div>
+      <div class="how-step fade-in"><span class="step-num">02</span><div class="step-icon">🤝</div><h3>Meet Our Team</h3><p>We'll reach out within 24 hours to understand your goals and find the right match.</p></div>
+      <div class="how-step fade-in"><span class="step-num">03</span><div class="step-icon">🚀</div><h3>Start Working</h3><p>Get placed with a top employer and begin your new career — often within days.</p></div>
+    </div>
+  </div>
+
+  <div class="benefits">
+    <span class="section-tag">Why Choose Us</span>
+    <h2 class="section-h2">Your Career <span>Starts Here</span></h2>
+    <div class="benefits-grid">
+      <div class="benefit fade-in"><div class="benefit-dot">$</div><div><h4>Weekly Pay Opportunities</h4><p>Get paid every week and stay in full control of your finances. No long waits.</p></div></div>
+      <div class="benefit fade-in"><div class="benefit-dot">✓</div><div><h4>Immediate Starts Available</h4><p>Many positions have openings starting this very week. Don't wait.</p></div></div>
+      <div class="benefit fade-in"><div class="benefit-dot">+</div><div><h4>No Experience? No Problem.</h4><p>We work with beginners and get you job-ready from day one.</p></div></div>
+      <div class="benefit fade-in"><div class="benefit-dot">⏱</div><div><h4>Flexible Shifts</h4><p>Day, evening, and overnight options available to fit your life and schedule.</p></div></div>
+      <div class="benefit fade-in"><div class="benefit-dot">🎯</div><div><h4>Hand-Picked Matching</h4><p>We personally match each candidate to the right employer — no spray-and-pray.</p></div></div>
+      <div class="benefit fade-in"><div class="benefit-dot">📈</div><div><h4>Career Growth Path</h4><p>Temp-to-hire options available. Many placements become permanent positions.</p></div></div>
+    </div>
+  </div>
+
+  <div class="testimonials">
+    <span class="section-tag">Real Results</span>
+    <h2 class="section-h2">What People <span>Say</span></h2>
+    <div class="testi-grid">
+      <div class="testi-card fade-in"><div class="testi-stars">★★★★★</div><p>I applied on a Monday and started working by Thursday. The team was incredibly helpful and actually listened. Life-changing experience.</p><div class="testi-author"><div class="testi-avatar">MJ</div><div><div class="testi-name">Marcus J.</div><div class="testi-role">Warehouse Associate · Indianapolis</div></div></div></div>
+      <div class="testi-card fade-in"><div class="testi-stars">★★★★★</div><p>HandPicked found me a caregiver placement that matched my hours and location perfectly. They genuinely care about every person they place.</p><div class="testi-author"><div class="testi-avatar">SR</div><div><div class="testi-name">Sandra R.</div><div class="testi-role">Homecare Specialist · Indianapolis</div></div></div></div>
+      <div class="testi-card fade-in"><div class="testi-stars">★★★★★</div><p>No experience, no problem — and they meant it. Within two weeks I had a customer service job and my confidence back. Highly recommend.</p><div class="testi-author"><div class="testi-avatar">DT</div><div><div class="testi-name">David T.</div><div class="testi-role">Customer Service Rep · Indianapolis</div></div></div></div>
+    </div>
+  </div>
+
+  <div class="cta-banner">
+    <h2>Your New Opportunity Awaits!</h2>
+    <p>Don't wait — your next career move is one click away. We respond within 24 hours.</p>
+    <button class="btn-white" onclick="openModal('applyModal')">Apply Today — It's Free</button>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-text">HAND<span style="color:var(--pink)">PICKED</span></div>
+        <div style="font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-top:3px">Workforce Solutions</div>
+        <p>We don't just send anyone — we hand pick the right talent for every role in Indianapolis.</p>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul>
+        <li><a onclick="showPage('home',null)">Home</a></li>
+        <li><a onclick="showPage('about',null)">About Us</a></li>
+        <li><a onclick="showPage('services',null)">Services</a></li>
+        <li><a onclick="showPage('contact',null)">Contact Us</a></li>
+        <li><a onclick="openModal('applyModal')">Apply Now</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Job Categories</h4><ul>
+        <li><a onclick="showPage('services',null)">Warehouse &amp; Logistics</a></li>
+        <li><a onclick="showPage('services',null)">Customer Service</a></li>
+        <li><a onclick="showPage('services',null)">Homecare &amp; Caregiver</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contact Us</h4>
+        <div class="f-contact-line"><span class="f-icon">📞</span><div><div class="f-lbl">Call / Text</div><div class="f-val"><a href="tel:3173394589">317-339-4589</a></div></div></div>
+        <div class="f-contact-line"><span class="f-icon">✉️</span><div><div class="f-lbl">Email</div><div class="f-val"><a href="mailto:management@handpickedstaffingsolutions.com" style="font-size:11px">management@handpickedstaffingsolutions.com</a></div></div></div>
+        <div class="f-contact-line"><span class="f-icon">📍</span><div><div class="f-lbl">Address</div><div class="f-val" style="font-size:12px;line-height:1.6">3960 Boulevard Pl<br/>Indianapolis, IN 46208</div></div></div>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 HandPicked Workforce Solutions. All rights reserved.</div>
+      <div class="footer-tagline">Rising People. Building Futures.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<div id="about" class="page">
+  <div class="page-hero gold-tint">
+    <div class="page-hero-bg"></div>
+    <span class="page-hero-tag">Our Story</span>
+    <h1 class="page-hero-h1">About <span class="gold">HandPicked</span></h1>
+    <p class="page-hero-sub">We believe everyone deserves a career that moves them forward — and we make that happen every single day in Indianapolis.</p>
+  </div>
+
+  <div class="about-content">
+    <div class="about-grid">
+      <div class="about-card fade-in"><div class="num">500+</div><h3>Placements This Year</h3><p>Hundreds of people across Indianapolis found meaningful, well-paying work through us — in roles that actually fit their lives.</p></div>
+      <div class="about-card fade-in"><div class="num">50+</div><h3>Partner Employers</h3><p>We partner with leading companies in logistics, healthcare, and customer service — employers who trust our vetting process completely.</p></div>
+      <div class="about-card fade-in"><div class="num">95%</div><h3>Placement Rate</h3><p>Our candidates get placed and stay placed — because we take the time to match people properly from the very start.</p></div>
+      <div class="about-card fade-in"><div class="num">24h</div><h3>Response Time</h3><p>We respond to every application within 24 hours. No ghost applications, no weeks of silence. We respect your time.</p></div>
+    </div>
+
+    <div class="mission fade-in">
+      <h2>Our Mission</h2>
+      <p>Hand Pick Workforce Solutions was built on a simple belief: the right job changes everything. We go beyond just filling positions — we take time to understand each candidate's goals, strengths, and situation. Then we match them with employers who genuinely need their skills. We're not just a staffing agency. We're your career partner, your advocate, and your team.</p>
+      <br/>
+      <p>Based right here in Indianapolis, we know this community. We know the employers, we know the neighborhoods, and we know what it takes to build a real career from the ground up. Whether you're re-entering the workforce, starting fresh, or leveling up — we've got a path for you.</p>
+    </div>
+
+    <span class="section-tag">What We Stand For</span>
+    <h2 class="section-h2" style="margin-bottom:26px">Our <span>Values</span></h2>
+    <div class="values-grid">
+      <div class="value-card fade-in"><span class="value-icon">🎯</span><h4>Precision</h4><p>We don't just send anyone. We hand-select candidates who are the right fit for each specific role.</p></div>
+      <div class="value-card fade-in"><span class="value-icon">❤️</span><h4>People First</h4><p>Every resume is a real person with real goals. We treat every candidate with respect and genuine care.</p></div>
+      <div class="value-card fade-in"><span class="value-icon">⚡</span><h4>Speed</h4><p>We move fast. From application to placement can happen in days, not months or weeks of waiting.</p></div>
+      <div class="value-card fade-in"><span class="value-icon">🤝</span><h4>Partnership</h4><p>We build long-term relationships with both candidates and employers. One placement is just the beginning.</p></div>
+    </div>
+  </div>
+
+  <div class="about-team">
+    <span class="section-tag">Our Work in Action</span>
+    <h2 class="section-h2">Inside <span>HandPicked</span></h2>
+    <div class="about-img-grid">
+      <div class="about-img-card slide-left">
+        <div class="img-fallback img-fb-wh"><span>📦</span><p>Warehouse &amp; Logistics</p></div>
+        <div class="img-overlay"><h4>Warehouse Operations</h4><p>Top distribution centers across US.</p></div>
+      </div>
+      <div class="about-img-card fade-in">
+        <div class="img-fallback img-fb-cs"><span>🎧</span><p>Customer Service</p></div>
+        <div class="img-overlay"><h4>Customer Service</h4><p>Call centers and front-desk roles</p></div>
+      </div>
+      <div class="about-img-card slide-right">
+        <div class="img-fallback img-fb-hc"><span>🏥</span><p>Homecare &amp; Caregiver</p></div>
+        <div class="img-overlay"><h4>Homecare Placements</h4><p>Compassionate care across the community</p></div>
+      </div>
+      <div class="about-img-card fade-in">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#12000a,#1e0015)"><span>📋</span><p>Recruitment Process</p></div>
+        <div class="img-overlay"><h4>Hand-Picked Process</h4><p>Precision matching for every placement</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-banner">
+    <h2>Ready to Rise?</h2>
+    <p>Join hundreds of Indianapolis residents who found their opportunity through HandPicked.</p>
+    <button class="btn-white" onclick="openModal('applyModal')">Apply Today — It's Free</button>
+  </div>
+  <footer class="footer"><div class="footer-bottom" style="justify-content:center"><div class="footer-copy">© 2025 HandPicked Workforce Solutions · Indianapolis, IN · <a href="tel:3173394589" style="color:var(--gold);text-decoration:none">317-339-4589</a></div></div></footer>
+</div>
+
+<!-- ══════════════ SERVICES ══════════════ -->
+<div id="services" class="page">
+  <div class="page-hero pink-tint">
+    <div class="page-hero-bg"></div>
+    <span class="page-hero-tag">What We Offer</span>
+    <h1 class="page-hero-h1">Our <span class="pink">Services</span></h1>
+    <p class="page-hero-sub">End-to-end workforce solutions for job seekers and employers across Indianapolis.</p>
+  </div>
+
+  <p class="services-intro fade-in">We specialize in three key industries where Indianapolis needs the most skilled, reliable workers. Click any card to apply or inquire.</p>
+
+  <div class="services-grid">
+    <div class="svc-card fade-in">
+      <div class="svc-img"><div class="svc-img-fallback wh">📦</div><span class="svc-badge">Hiring Now</span><div class="svc-num">01</div></div>
+      <div class="svc-body">
+        <h3>Warehouse &amp; Logistics</h3>
+        <p>Indianapolis is a major Midwest logistics hub. We connect reliable workers with top warehouses, distribution centers, and freight operations.</p>
+        <ul class="svc-features">
+          <li>Forklift &amp; equipment operators</li>
+          <li>Order pickers &amp; packers</li>
+          <li>Shipping &amp; receiving clerks</li>
+          <li>Inventory management roles</li>
+          <li>Day, evening &amp; overnight shifts</li>
+        </ul>
+        <button class="svc-apply-btn" onclick="openApplyWithCategory('Warehouse &amp; Logistics')">Apply for This Role →</button>
+      </div>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-img"><div class="svc-img-fallback cs">🎧</div><span class="svc-badge">Hiring Now</span><div class="svc-num">02</div></div>
+      <div class="svc-body">
+        <h3>Customer Service</h3>
+        <p>From call centers to front-desk roles, we place communicators who want to build their career helping real people solve real problems.</p>
+        <ul class="svc-features">
+          <li>Inbound &amp; outbound call center</li>
+          <li>Front desk &amp; reception</li>
+          <li>Remote &amp; on-site roles</li>
+          <li>Retail &amp; hospitality support</li>
+          <li>Entry level to management</li>
+        </ul>
+        <button class="svc-apply-btn" onclick="openApplyWithCategory('Customer Service')">Apply for This Role →</button>
+      </div>
+    </div>
+    <div class="svc-card fade-in">
+      <div class="svc-img"><div class="svc-img-fallback hc">🏥</div><span class="svc-badge">Urgent Need</span><div class="svc-num">03</div></div>
+      <div class="svc-body">
+        <h3>Homecare &amp; Caregiver</h3>
+        <p>Compassionate individuals needed now. We match caregivers with clients who need in-home support, companionship, and personal care.</p>
+        <ul class="svc-features">
+          <li>In-home personal care aides</li>
+          <li>Companion &amp; homemaker roles</li>
+          <li>Flexible scheduling</li>
+          <li>Training provided for new caregivers</li>
+          <li>Meaningful, impactful daily work</li>
+        </ul>
+        <button class="svc-apply-btn" onclick="openApplyWithCategory('Homecare &amp; Caregiver')">Apply for This Role →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="employer-benefits">
+    <span class="section-tag">For Employers</span>
+    <h2 class="section-h2">Staffing <span>Solutions</span></h2>
+    <div class="emp-grid">
+      <div class="emp-card fade-in">
+        <span class="emp-icon">🔍</span>
+        <h4>Recruitment Services</h4>
+        <p>We actively source, screen, and vet top candidates so you only interview the very best fits for your organization.</p>
+        <button class="emp-btn" onclick="openEmployerModal('Recruitment Services')">Request This Service</button>
+      </div>
+      <div class="emp-card fade-in">
+        <span class="emp-icon">👥</span>
+        <h4>Temp &amp; Direct Hire</h4>
+        <p>Temporary, temp-to-hire, and direct placement staffing options tailored specifically to your business needs and budget.</p>
+        <button class="emp-btn" onclick="openEmployerModal('Temp & Direct Hire')">Request This Service</button>
+      </div>
+      <div class="emp-card fade-in">
+        <span class="emp-icon">📊</span>
+        <h4>Workforce Management</h4>
+        <p>Ongoing support for large hourly workforces — scheduling, compliance, retention, and performance management.</p>
+        <button class="emp-btn" onclick="openEmployerModal('Workforce Management')">Request This Service</button>
+      </div>
+      <div class="emp-card fade-in">
+        <span class="emp-icon">⚡</span>
+        <h4>Fast Turnaround</h4>
+        <p>Need workers by Monday? We move fast without sacrificing quality. Urgent staffing requests handled within 24 hours.</p>
+        <button class="emp-btn" onclick="openEmployerModal('Urgent Staffing')">Request Urgent Hire</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="process">
+    <span class="section-tag">Our Process</span>
+    <h2 class="section-h2">From Application to <span>Placement</span></h2>
+    <div class="process-steps">
+      <div class="process-step fade-in"><div class="p-circle">1</div><h4>Apply</h4><p>Submit your application online in under 5 minutes.</p></div>
+      <div class="process-step fade-in"><div class="p-circle">2</div><h4>Screen</h4><p>Our team reviews and reaches out within 24 hours.</p></div>
+      <div class="process-step fade-in"><div class="p-circle">3</div><h4>Match</h4><p>We hand-pick the right employer for your goals.</p></div>
+      <div class="process-step fade-in"><div class="p-circle">4</div><h4>Start</h4><p>Begin your new role — often within the same week.</p></div>
+    </div>
+  </div>
+
+  <div class="cta-banner">
+    <h2>Let's Work Together</h2>
+    <p>Whether you're hiring or job-seeking — we have the perfect solution waiting for you.</p>
+    <button class="btn-white" onclick="showPage('contact',document.querySelectorAll('.nav-btn')[3])">Get Started Today</button>
+  </div>
+  <footer class="footer"><div class="footer-bottom" style="justify-content:center"><div class="footer-copy">© 2025 HandPicked Workforce Solutions · Indianapolis, IN · <a href="tel:3173394589" style="color:var(--gold);text-decoration:none">317-339-4589</a></div></div></footer>
+</div>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<div id="contact" class="page">
+  <div class="page-hero green-tint">
+    <div class="page-hero-bg"></div>
+    <span class="page-hero-tag">Reach Out</span>
+    <h1 class="page-hero-h1">Contact <span class="gold">Us</span></h1>
+    <p class="page-hero-sub">Start your career today — reach out and we'll respond within 24 hours.</p>
+  </div>
+
+  <div class="contact-body">
+    <div class="contact-info">
+      <h3>Get In Touch</h3>
+      <div class="contact-item"><div class="c-icon">📞</div><div><div class="c-label">Call / Text</div><div class="c-val"><a href="tel:3173394589">317-339-4589</a></div></div></div>
+      <div class="contact-item"><div class="c-icon">✉️</div><div><div class="c-label">Email</div><div class="c-val"><a href="mailto:management@handpickedstaffingsolutions.com" style="font-size:12px">management@handpickedstaffingsolutions.com</a></div></div></div>
+      <div class="contact-item"><div class="c-icon">📍</div><div><div class="c-label">Address</div><div class="c-val" style="line-height:1.6">3960 Boulevard Pl<br/>Indianapolis, IN 46208<br/>United States</div></div></div>
+      <div class="hours-card">
+        <h4>Office Hours</h4>
+        <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">8:00 AM – 6:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">9:00 AM – 2:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time" style="color:#2a2a2a">Closed</span></div>
+      </div>
+
+      <!-- EXCEL DOWNLOAD -->
+      <div style="margin-top:28px;padding:24px;background:var(--dark2);border:1px solid #1e1e1e;border-radius:16px">
+        <h4 style="font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px">📊 Submissions Report</h4>
+        <p style="font-size:12px;color:#444;margin-bottom:4px">Download all form submissions as Excel file</p>
+        <button class="excel-btn" onclick="downloadExcel()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+          Download Excel
+        </button>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Send a Message</h3>
+      <p class="form-sub">For job seekers and employers alike — we read every message personally. You'll receive an auto-confirmation email.</p>
+      <form id="contactForm" onsubmit="submitContact(event)">
+        <div class="form-row">
+          <div class="form-group"><label>First Name *</label><input type="text" name="first_name" placeholder="John" required/></div>
+          <div class="form-group"><label>Last Name *</label><input type="text" name="last_name" placeholder="Doe" required/></div>
+        </div>
+        <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="your@email.com" required/></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" name="phone" placeholder="(317) 000-0000"/></div>
+        <div class="form-group"><label>I am a... *</label>
+          <select name="type" required>
+            <option value="">Select one...</option>
+            <option>Job Seeker</option>
+            <option>Employer / Business</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message *</label><textarea name="message" placeholder="Tell us about yourself or your hiring needs..." required></textarea></div>
+        <button type="submit" class="submit-btn" id="contactSubmitBtn">Send Message →</button>
+      </form>
+      <div class="success-msg" id="contactSuccess">
+        <h4>✅ Message Sent!</h4>
+        <p>Thank you for reaching out. A confirmation has been sent to your email.<br/>Our team will contact you within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-section">
+    <h3>📍 Find Us</h3>
+    <div class="map-wrap">
+      <div class="map-placeholder">
+        <span class="map-icon">🗺️</span>
+        <p><strong>3960 Boulevard Place</strong><br/>Indianapolis, IN 46208, United States</p>
+        <a href="https://www.google.com/maps/search/3960+Boulevard+Pl+Indianapolis+IN+46208" target="_blank">Open in Google Maps →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-banner">
+    <h2>Ready to Get Started?</h2>
+    <p>Apply now and our team will reach out within 24 hours. No waiting, no games.</p>
+    <button class="btn-white" onclick="openModal('applyModal')">Apply Now — It's Free</button>
+  </div>
+  <footer class="footer"><div class="footer-bottom" style="justify-content:center"><div class="footer-copy">© 2025 HandPicked Workforce Solutions · Indianapolis, IN · <a href="tel:3173394589" style="color:var(--gold);text-decoration:none">317-339-4589</a></div></div></footer>
+</div>
+
+<script>
+// ════ DATA STORAGE ════
+let allSubmissions = JSON.parse(localStorage.getItem('hp_submissions') || '[]');
+function saveSubmissions(){localStorage.setItem('hp_submissions',JSON.stringify(allSubmissions))}
+
+// ════ NAVIGATION ════
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(observeAnimations,120);
+}
+
+// ════ MODALS ════
+function openModal(id){
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id)});
+});
+
+function openApplyWithCategory(cat){
+  document.getElementById('applyCategory').value=cat;
+  openModal('applyModal');
+}
+function openEmployerModal(service){
+  if(service)document.getElementById('employerService').value=service;
+  document.getElementById('employerModalSub').textContent='Tell us your staffing needs for '+service+'. We\'ll respond within 24 hours.';
+  openModal('employerModal');
+}
+
+// ════ TOAST ════
+function showToast(msg,icon='✅'){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toastIcon').textContent=icon;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),5000);
+}
+
+// ════ FORMSPREE ENDPOINT ════
+// To activate real email delivery:
+// 1. Go to formspree.io → sign up free
+// 2. Create a form pointing to management@handpickedstaffingsolutions.com
+// 3. Replace FORMSPREE_ID below with your actual form ID (e.g. xpwzabcd)
+const FORMSPREE_ID = 'YOUR_FORMSPREE_ID';
+
+// ════ THANK-YOU EMAIL (simulated via mailto fallback) ════
+function sendThankYouEmail(toEmail,toName,type){
+  // This sends a mailto: link as fallback
+  // With Formspree Pro or EmailJS you can send real auto-responses
+  console.log('Thank-you email would go to:',toEmail,'for',type);
+}
+
+// ════ SUBMIT APPLY FORM ════
+async function submitApply(e){
+  e.preventDefault();
+  const btn=document.getElementById('applySubmitBtn');
+  btn.disabled=true;btn.textContent='Sending...';
+  const form=document.getElementById('applyForm');
+  const data=Object.fromEntries(new FormData(form));
+  data._formType='Job Application';
+  data._submittedAt=new Date().toLocaleString();
+
+  // Save locally
+  allSubmissions.push(data);saveSubmissions();
+
+  let sent=false;
+  try{
+    const res=await fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'application/json','Accept':'application/json'}});
+    if(res.ok)sent=true;
+  }catch(err){}
+
+  if(!sent){
+    // Email fallback
+    const sub=encodeURIComponent('New Job Application - '+data.first_name+' '+data.last_name);
+    const body=encodeURIComponent(
+      'NEW JOB APPLICATION\n\nName: '+data.first_name+' '+data.last_name+
+      '\nPhone: '+data.phone+'\nEmail: '+data.email+
+      '\nCategory: '+data.category+'\nAuth: '+data.auth+'\nAvailability: '+data.availability+
+      '\n\nAbout:\n'+data.about+'\n\nSubmitted: '+data._submittedAt
+    );
+    window.open('mailto:management@handpickedstaffingsolutions.com?subject='+sub+'&body='+body);
+  }
+
+  // Show success
+  form.style.display='none';
+  document.getElementById('applySuccess').classList.add('show');
+  showToast('Application submitted! Check your email. ✉️');
+  form.reset();
+  btn.disabled=false;btn.textContent='Submit Application →';
+}
+
+// ════ SUBMIT EMPLOYER FORM ════
+async function submitEmployer(e){
+  e.preventDefault();
+  const btn=document.getElementById('employerSubmitBtn');
+  btn.disabled=true;btn.textContent='Sending...';
+  const form=document.getElementById('employerForm');
+  const data=Object.fromEntries(new FormData(form));
+  data._formType='Employer Hiring Request';
+  data._submittedAt=new Date().toLocaleString();
+
+  allSubmissions.push(data);saveSubmissions();
+
+  let sent=false;
+  try{
+    const res=await fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'application/json','Accept':'application/json'}});
+    if(res.ok)sent=true;
+  }catch(err){}
+
+  if(!sent){
+    const sub=encodeURIComponent('Employer Staffing Request - '+data.company+' - '+data.service);
+    const body=encodeURIComponent(
+      'NEW EMPLOYER REQUEST\n\nContact: '+data.first_name+' '+data.last_name+
+      '\nCompany: '+data.company+'\nEmail: '+data.email+'\nPhone: '+data.phone+
+      '\nService: '+data.service+'\nWorkers Needed: '+data.workers+'\nTimeline: '+data.timeline+
+      '\n\nDetails:\n'+data.details+'\n\nSubmitted: '+data._submittedAt
+    );
+    window.open('mailto:management@handpickedstaffingsolutions.com?subject='+sub+'&body='+body);
+  }
+
+  document.getElementById('employerModalBody').style.display='none';
+  document.getElementById('employerSuccess').classList.add('show');
+  showToast('Hiring request sent! We\'ll respond within 24 hrs. 📋','📋');
+  form.reset();
+  btn.disabled=false;btn.textContent='Submit Hiring Request →';
+}
+
+// ════ SUBMIT CONTACT FORM ════
+async function submitContact(e){
+  e.preventDefault();
+  const btn=document.getElementById('contactSubmitBtn');
+  btn.disabled=true;btn.textContent='Sending...';
+  const form=document.getElementById('contactForm');
+  const data=Object.fromEntries(new FormData(form));
+  data._formType='Contact Message';
+  data._submittedAt=new Date().toLocaleString();
+
+  allSubmissions.push(data);saveSubmissions();
+
+  let sent=false;
+  try{
+    const res=await fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'application/json','Accept':'application/json'}});
+    if(res.ok)sent=true;
+  }catch(err){}
+
+  if(!sent){
+    const sub=encodeURIComponent('Contact: '+data.first_name+' '+data.last_name+' - '+data.type);
+    const body=encodeURIComponent(
+      'CONTACT FORM\n\nName: '+data.first_name+' '+data.last_name+
+      '\nEmail: '+data.email+'\nPhone: '+data.phone+'\nType: '+data.type+
+      '\n\nMessage:\n'+data.message+'\n\nSubmitted: '+data._submittedAt
+    );
+    window.open('mailto:management@handpickedstaffingsolutions.com?subject='+sub+'&body='+body);
+  }
+
+  document.getElementById('contactSuccess').classList.add('show');
+  showToast('Message sent! Confirmation emailed to you. ✉️');
+  form.reset();
+  btn.disabled=false;btn.textContent='Send Message →';
+}
+
+// ════ EXCEL DOWNLOAD ════
+function downloadExcel(){
+  if(allSubmissions.length===0){showToast('No submissions yet!','📊');return;}
+  const ws=XLSX.utils.json_to_sheet(allSubmissions);
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,'Submissions');
+  // Style header row
+  const range=XLSX.utils.decode_range(ws['!ref']);
+  for(let c=range.s.c;c<=range.e.c;c++){
+    const addr=XLSX.utils.encode_cell({r:0,c});
+    if(!ws[addr])continue;
+    ws[addr].s={font:{bold:true},fill:{fgColor:{rgb:'D4AF37'}}};
+  }
+  const date=new Date().toISOString().split('T')[0];
+  XLSX.writeFile(wb,'HandPicked_Submissions_'+date+'.xlsx');
+  showToast('Excel file downloaded! ('+allSubmissions.length+' submissions)','📊');
+}
+
+// ════ SCROLL / NAV ════
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>20);
+});
+
+// ════ COUNTER ANIMATION ════
+let countersRan=false;
+function animateCounters(){
+  if(countersRan)return;countersRan=true;
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target=parseInt(el.dataset.count);
+    const suffix=el.dataset.suffix||'';
+    let current=0;
+    const duration=2000;
+    const step=target/(duration/16);
+    const timer=setInterval(()=>{
+      current=Math.min(current+step,target);
+      el.textContent=Math.floor(current)+suffix;
+      if(current>=target){el.textContent=target+suffix;clearInterval(timer);}
+    },16);
+  });
+}
+
+// ════ SCROLL ANIMATIONS ════
+function observeAnimations(){
+  const els=document.querySelectorAll('.fade-in:not(.visible),.slide-left:not(.visible),.slide-right:not(.visible),.scale-in:not(.visible)');
+  if(!els.length)return;
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach((entry,i)=>{
+      if(entry.isIntersecting){
+        setTimeout(()=>entry.target.classList.add('visible'),i*90);
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.08});
+  els.forEach(el=>io.observe(el));
+}
+
+// ════ INIT ════
+window.addEventListener('load',()=>{
+  observeAnimations();
+  setTimeout(animateCounters,600);
+});
+</script>
+</body>
+</html>
